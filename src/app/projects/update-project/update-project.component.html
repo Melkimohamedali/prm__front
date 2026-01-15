@@ -1,0 +1,41 @@
+<form (ngSubmit)="saveProduct()">
+    <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" class="form-control" [(ngModel)]=p.name [ngModelOptions]="{standalone: true}"
+            aria-describedby="Project name">
+    </div>
+
+    <div class="form-group">
+        <label for="price">Price</label>
+        <input type="number" class="form-control" [(ngModel)]=p.price [ngModelOptions]="{standalone : true}">
+    </div>
+
+    <!-- Category en SELECT -->
+    <div class="form-group">
+        <label for="category">Category</label>
+        <select class="form-control" [(ngModel)]=p.category [ngModelOptions]="{standalone : true}">
+            <option value="">-- Select a Category --</option>
+            <option value="ELECTRONICS">Electronics</option>
+            <option value="FASHION">Fashion</option>
+            <option value="HOME_APPLIANCES">Home Appliances</option>
+            <option value="BOOKS">Books</option>
+            <option value="TOYS">Toys</option>
+            <option value="GROCERIES">Groceries</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="quantity">Quantity</label>
+        <input type="number" class="form-control" [(ngModel)]=p.quantity [ngModelOptions]="{standalone : true}">
+    </div>
+
+    <!-- Description en TEXTAREA -->
+    <div class="form-group">
+        <label for="description">Description</label>
+        <textarea class="form-control" [(ngModel)]=p.description [ngModelOptions]="{standalone: true}" rows="4"
+            placeholder="Enter product description"></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Submit</button>
+
+</form>
+<br><br>

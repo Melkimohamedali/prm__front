@@ -1,0 +1,38 @@
+<div class="container">
+  <h2>Liste des Produits</h2>
+
+  <table border="1" cellpadding="8" cellspacing="0" class="table
+  ">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Prix</th>
+        <th>Catégorie</th>
+         <th>quantite</th>
+        <th>description</th>
+        <th>Action</th>
+      
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>{{ p.id }}</td>
+        
+        <td>{{ p.name }}</td>
+        <td>{{ p.price ||'EUR' }}</td>
+        <td>{{ p.category }}</td>
+         <td>{{ p.quantity }}</td>
+         <td>{{ p.description }}</td>
+         <td><button (click)="deleteProduct(p.id!)" class="btn btn-danger" style="margin-right: 5px;">supprimer</button>
+        <button (click)="updateProduct(p.id!)" class="btn btn-warning">update</button>
+        <button (click)="commentProduct(p.id!)" class="btn btn-warning">update</button></td>
+      
+      </tr>
+    </tbody>
+  
+
+  </table>
+
+  <p *ngIf="products.length === 0">Aucun produit trouvé.</p>
+</div>
